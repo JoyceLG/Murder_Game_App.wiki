@@ -21,7 +21,7 @@ Cycle d'une revendication : `pending` (en attente de la cible) → `ok` (confirm
 2. B voit « Tentative d'élimination » et clique **Confirmer**.
 - **Attendu côté A** : le score passe à **1** immédiatement. Une carte « **Élimination confirmée** »
   (tampon vert) annonce « Mission accomplie : +1 point. ». Le dossier n'a **pas** changé (même
-  mission, même cible). Les boutons « J'ai éliminé ma cible » et « Changer de mission » sont
+  mission, même cible, même numéro « N° CODE-1 »). Les boutons « J'ai éliminé ma cible » et « Changer de mission » sont
   masqués.
 3. A clique « **Lancer la prochaine mission** ».
 - **Attendu** : la carte disparaît, le dossier affiche une **nouvelle mission**, les boutons
@@ -29,8 +29,8 @@ Cycle d'une revendication : `pending` (en attente de la cible) → `ok` (confirm
 
 ### S2 — Refus : nouvelle mission seulement
 1. A revendique, B clique **Refuser**.
-- **Attendu côté A** : carte « **Élimination refusée** » : « <B> conteste. Ta cible ne change pas. ».
-  Le score ne bouge pas.
+- **Attendu côté A** : carte « **Élimination refusée** » : « Ta cible conteste : pas de point cette
+  fois. ». Le score ne bouge pas.
 2. A clique « **Nouvelle mission** ».
 - **Attendu** : nouvelle mission, **même cible**, score inchangé.
 
@@ -39,6 +39,10 @@ Cycle d'une revendication : `pending` (en attente de la cible) → `ok` (confirm
 - **Attendu** : la carte de résultat est toujours là, car l'état vient du serveur.
 2. (API) Tenter `POST /games/{code}/claims` ou `POST /games/{code}/swap-mission` en tant que A.
 - **Attendu** : **409** `ClaimAwaitingAck`. Aucune pénalité n'est appliquée au score.
+
+### S3 bis — Acquitter après la fin du temps
+1. Laisser une carte de résultat affichée jusqu'à la fin du chrono, puis cliquer le bouton.
+- **Attendu** : passage à l'écran de fin, **sans** message d'erreur.
 
 ### S4 — Seul l'attaquant peut acquitter
 1. (API) Avec les en-têtes de B, `POST /games/{code}/claims/{id de A}/ack`.
@@ -55,12 +59,13 @@ Cycle d'une revendication : `pending` (en attente de la cible) → `ok` (confirm
 
 ### S6 — La cible quitte avant l'acquittement
 1. A revendique, B confirme, puis B clique « Quitter » (partie à 3 joueurs pour qu'elle continue).
-- **Attendu** : A garde sa carte « Élimination confirmée » et peut lancer sa prochaine mission
-  normalement.
+- **Attendu** : A garde sa carte « Élimination confirmée ». Sa cible passe tout de suite à celle
+  qu'avait B. Quand A lance sa prochaine mission, il **garde cette nouvelle cible** (il ne l'a pas
+  éliminée, elle ne lui est donc pas retirée) et reçoit une nouvelle mission.
 
 ### S7 — i18n
 - Basculer en **EN** : « Elimination confirmed / Mission accomplished: +1 point. / Start the next
-  mission », « Elimination refused / … disputes it. Your target stays the same. / New mission ».
+  mission », « Elimination refused / Your target disputes it: no point this time. / New mission ».
 
 ## Tests automatisés (verts avec `make ci`)
 - **Domaine** (`test_rules.py`) : `mark_resolved` (score immédiat, rien d'autre ne change, une seule
@@ -71,9 +76,12 @@ Cycle d'une revendication : `pending` (en attente de la cible) → `ok` (confirm
   blocage de la revendication et du changement de mission (409), fin de partie qui solde tout ; la
   revendication résolue est conservée si sa cible quitte la partie.
 - **API** : cycle REST complet (403/409 compris) et push WebSocket du statut `ok` à l'attaquant.
-- **Front** (126 specs) : cartes de résultat, boutons masqués, `GameStore.acknowledge`,
+- **Front** (130 specs) : cartes de résultat, boutons masqués, `GameStore.acknowledge`,
   `GameApi.acknowledge`.
 - **Bout en bout** : parcours API à 3 joueurs (rien n'est distribué avant l'acquittement, 403 pour
   un autre joueur) ; partie dans Chromium où l'hôte voit « Élimination confirmée » puis lance sa
   prochaine mission.
-- Total : 287 tests API (293 sur PostgreSQL), couverture 100 %.
+- Cas limites relevés en revue : la victime quitte avant l'acquittement (la nouvelle cible est
+  conservée) ; un joueur lent à acquitter ne casse pas l'anneau ; vérification de l'acquittement
+  avant celle de l'absence de cible ; acquittement devenu sans objet traité sans erreur.
+- Total : 296 tests API (302 sur PostgreSQL), couverture 100 %.
