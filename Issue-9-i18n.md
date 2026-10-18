@@ -1,4 +1,4 @@
-# Issue #10 — i18n FR/EN (scénarios de validation)
+# Issue #9 — i18n FR/EN (scénarios de validation)
 
 Feature : multilingue à chaud (Transloco), choix persisté sur l'appareil. Branche `feat/10-i18n-infra`.
 
@@ -50,5 +50,5 @@ Parcourir chaque écran et vérifier qu'aucun texte ne reste figé dans l'autre 
 - Spécifs mises à jour : `home.spec` / `hud.spec` fournissent le module de test Transloco ; `home.spec` asserte sur les **clés** (`home.error.name`, `home.error.code`).
 
 ## Hors périmètre (issues suivantes)
-- Les **missions par défaut** restent en FR (traduction = issue #14).
-- Le sélecteur de langue sera déplacé dans l'**onglet de configuration** (issue #12) ; il est pour l'instant dans l'en-tête.
+- Les **missions par défaut** restent en FR (traduction = issue #13).
+- Le sélecteur de langue sera déplacé dans l'**onglet de configuration** (issue #11) ; il est pour l'instant dans l'en-tête.

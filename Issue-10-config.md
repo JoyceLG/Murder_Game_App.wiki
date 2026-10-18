@@ -1,4 +1,4 @@
-# Issue #11 — Config de partie : max points & max joueurs (scénarios de validation)
+# Issue #10 — Config de partie : max points & max joueurs (scénarios de validation)
 
 Branche `feat/11-game-config`. L'hôte configure, dans le salon, le **nombre de points pour gagner**
 (optionnel) et le **nombre max de joueurs** (2–12). La partie se termine si un joueur atteint le score.
@@ -52,4 +52,4 @@ Branche `feat/11-game-config`. L'hôte configure, dans le salon, le **nombre de 
   (cap au join) et visibles de tous.
 - `max_score = null` ⇒ aucun cap (fin au temps). Fin sur score = lazy (évaluée dans `settle_end`),
   re-settle après résolution d'un claim pour terminer dans la même réponse.
-- `mission_mode` (toggle augmenter/remplacer) **non inclus ici** → ajouté avec le pool de missions (#13).
+- `mission_mode` (toggle augmenter/remplacer) **non inclus ici** → ajouté avec le pool de missions (#12).

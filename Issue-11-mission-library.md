@@ -1,4 +1,4 @@
-# Issue #12 — Bibliothèque locale de missions + onglet de configuration (scénarios)
+# Issue #11 — Bibliothèque locale de missions + onglet de configuration (scénarios)
 
 Branche `feat/12-mission-library`. Frontend uniquement. Un écran **Configuration** (`/settings`),
 accessible depuis l'accueil, héberge le sélecteur de langue (déplacé de l'en-tête) et la
@@ -41,6 +41,6 @@ accessible depuis l'accueil, héberge le sélecteur de langue (déplacé de l'en
 
 ## Décisions / notes
 - **Stockage local** (pas de comptes) — la bibliothèque est propre à l'appareil.
-- Le sélecteur de langue est **déplacé** de l'en-tête vers Settings (comme prévu en #10). L'accès se fait depuis l'accueil ; l'effet de navigation de `App` ignore `/settings` pour ne pas en sortir l'utilisateur.
-- Cette bibliothèque **alimentera le pool de partie** dans #13 (« depuis ma biblio »).
-- La validation du motif réservé `core.NN` (clés catalogue) sera ajoutée avec #14.
+- Le sélecteur de langue est **déplacé** de l'en-tête vers Settings (comme prévu en #9). L'accès se fait depuis l'accueil ; l'effet de navigation de `App` ignore `/settings` pour ne pas en sortir l'utilisateur.
+- Cette bibliothèque **alimentera le pool de partie** dans #12 (« depuis ma biblio »).
+- La validation du motif réservé `core.NN` (clés catalogue) sera ajoutée avec #13.
