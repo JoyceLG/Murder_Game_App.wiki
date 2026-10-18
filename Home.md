@@ -9,5 +9,6 @@ Scénarios de validation, une page par ticket (les numéros sont ceux des
 | #10 — Config de partie (max points, max joueurs) | [[Issue 10 — config|Issue-10-config]] |
 | #11 — Bibliothèque locale de missions | [[Issue 11 — bibliothèque de missions|Issue-11-mission-library]] |
 | #13 — Catalogue de missions par défaut traduit | [[Issue 13 — catalogue i18n|Issue-13-mission-catalogue-i18n]] |
+| #14 — Accusé de réception de l'attaquant | [[Issue 14 — accusé de réception|Issue-14-attacker-ack]] |
 
 Lancer les tests automatisés : voir [`TESTING.md`](https://github.com/JoyceLG/Murder_Game_App/blob/develop/TESTING.md).
