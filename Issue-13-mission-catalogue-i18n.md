@@ -68,7 +68,7 @@ de texte français, mais sous forme de **clés** (`core.01` … `core.30`). Chaq
   contrat échoue si l'une des deux manque.
 
 ## Tests automatisés (verts avec `make ci`)
-- **API** (255 tests sur SQLite, 261 sur PostgreSQL, couverture 100 %) :
+- **API** (260 tests sur SQLite, 266 sur PostgreSQL, couverture 100 %) :
   - `tests/domain/test_missions.py` : 30 clés uniques `core.01`…`core.30`, reconnaissance du motif
     réservé (et de ce qui ne l'est pas).
   - `tests/application/test_mission_pool.py` : `core.NN` refusé, un texte qui mentionne une clé est
@@ -77,8 +77,8 @@ de texte français, mais sous forme de **clés** (`core.01` … `core.30`). Chaq
     mission perso est distribuée telle quelle ; `core.03` → 422.
   - `tests/test_catalogue_translations.py` (**contrat API ↔ front**) : chaque clé distribuable a une
     traduction FR et EN, sans entrée en trop, et l'anglais n'est jamais une simple copie du français.
-- **Front** (120 specs) : `mission-text.spec.ts` (clé traduite en FR, en EN, au changement de langue ;
-  texte perso jamais interprété, `{{ }}` compris), `missions.spec.ts`, refus du motif dans la
+- **Front** (121 specs) : `mission-text.spec.ts` (clé traduite en FR, en EN, au changement de langue ;
+  rendu au caractère près, sans espace parasite ; texte perso jamais interprété, `{{ }}` et sosies Unicode compris), `missions.spec.ts`, refus du motif dans la
   bibliothèque, le salon et la configuration.
 - **Bout en bout** (`make e2e`) : le serveur distribue des clés `core.NN` ; dans une même partie, un
   joueur en FR et un joueur en EN voient chacun une mission du catalogue de leur langue ; le dossier
